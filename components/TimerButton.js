@@ -1,0 +1,43 @@
+import React from 'react';
+import { Text, TouchableOpacity, StyleSheet } from 'react-native';
+
+export default function TimerButton({ color, title, small, onPress }) {
+  return (
+    <TouchableOpacity
+      onPress={onPress}
+      style={[styles.button, { borderColor: color }]}
+    >
+      <Text
+        style={[
+          styles.buttonText,
+          small ? styles.small : styles.large,
+          { color },
+        ]}
+      >
+        {title}
+      </Text>
+    </TouchableOpacity>
+  );
+}
+
+const styles = StyleSheet.create({
+  button: {
+    marginTop: 10,
+    minWidth: 100,
+    borderWidth: 2,
+    borderRadius: 3,
+    padding: 5,
+  },
+  small: {
+    fontSize: 14,
+    padding: 5,
+  },
+  large: {
+    fontSize: 16,
+    padding: 10,
+  },
+  buttonText: {
+    textAlign: 'center',
+    fontWeight: 'bold',
+  },
+});
